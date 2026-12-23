@@ -9,9 +9,9 @@
     <version>1.0</version>
 
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <javafx.version>21.0.5</javafx.version>
+        <javafx.version>25.0.5.1</javafx.version>
         <jackson.version>2.18.2</jackson.version>
     </properties>
 
@@ -63,6 +63,9 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>ua.edu.sumdu.personnel.Launcher</mainClass>
+                    <options>
+                        <option>--enable-native-access=javafx.graphics</option>
+                    </options>
                 </configuration>
             </plugin>
         </plugins>

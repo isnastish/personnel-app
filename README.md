@@ -13,11 +13,11 @@
 
 ## Технології
 
-Java 21, JavaFX 21, JDBC, PostgreSQL 17, Jackson, JUnit 5, Maven, Docker.
+Java 25, JavaFX 25, JDBC, PostgreSQL 17, Jackson, JUnit 5, Maven, Docker.
 
 ## Запуск
 
-Потрібні JDK 21, Maven і Docker.
+Потрібні JDK 25, Maven і Docker. Maven має використовувати JDK 25 або новіший (перевірка: `mvn -version`).
 
 1. Запустити базу даних (таблиці та вигадані демонстраційні дані створюються автоматично):
 
@@ -31,7 +31,7 @@ Java 21, JavaFX 21, JDBC, PostgreSQL 17, Jackson, JUnit 5, Maven, Docker.
    mvn javafx:run
    ```
 
-   Або в IntelliJ IDEA: відкрити `pom.xml` як проєкт, вибрати JDK 21 і запустити клас `Launcher`.
+   Або в IntelliJ IDEA: відкрити `pom.xml` як проєкт, вибрати JDK 25 і запустити конфігурацію `Launcher`.
 
 3. Увійти. Обліковий запис лише для локальної демонстраційної бази: логін `personnel_user`, пароль `personnel_demo`.
 
