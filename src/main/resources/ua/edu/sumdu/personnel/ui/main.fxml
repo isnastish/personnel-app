@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:id="root" prefWidth="1100" prefHeight="620">
+    <top>
+        <ToolBar>
+            <Label text="Облік персоналу" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button minWidth="-Infinity" text="Імпорт з JSON" onAction="#importData"/>
+            <Button minWidth="-Infinity" text="Експорт у JSON" onAction="#exportData"/>
+        </ToolBar>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Працівники">
+                <VBox spacing="10">
+                    <padding><Insets topRightBottomLeft="12"/></padding>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="searchField" promptText="Пошук за прізвищем" prefWidth="230"/>
+                        <ComboBox fx:id="departmentFilter" prefWidth="210"/>
+                        <ComboBox fx:id="sortBox" prefWidth="140"/>
+                        <Button minWidth="-Infinity" text="Скинути" onAction="#clearSearch"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Button minWidth="-Infinity" text="Додати" onAction="#addEmployee"/>
+                        <Button minWidth="-Infinity" fx:id="editEmployeeButton" text="Редагувати" onAction="#editEmployee"/>
+                        <Button minWidth="-Infinity" fx:id="deleteEmployeeButton" text="Видалити" onAction="#deleteEmployee"/>
+                    </HBox>
+                    <TableView fx:id="employeeTable" VBox.vgrow="ALWAYS">
+                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+                        <placeholder><Label text="Працівників не знайдено"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="numberColumn" text="Таб. номер" prefWidth="95" sortable="false"/>
+                            <TableColumn fx:id="nameColumn" text="ПІБ" prefWidth="235" sortable="false"/>
+                            <TableColumn fx:id="positionColumn" text="Посада" prefWidth="165" sortable="false"/>
+                            <TableColumn fx:id="employeeDepartmentColumn" text="Підрозділ" prefWidth="165" sortable="false"/>
+                            <TableColumn fx:id="hireDateColumn" text="Прийнято" prefWidth="95" sortable="false"/>
+                            <TableColumn fx:id="salaryColumn" text="Зарплата, грн" prefWidth="115" sortable="false" styleClass="number"/>
+                            <TableColumn fx:id="bonusColumn" text="Премія, грн" prefWidth="105" sortable="false" styleClass="number"/>
+                        </columns>
+                    </TableView>
+                    <Label fx:id="statusLabel"/>
+                </VBox>
+            </Tab>
+            <Tab text="Підрозділи">
+                <HBox spacing="16">
+                    <padding><Insets topRightBottomLeft="12"/></padding>
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <HBox spacing="8">
+                            <Button minWidth="-Infinity" text="Додати" onAction="#addDepartment"/>
+                            <Button minWidth="-Infinity" fx:id="editDepartmentButton" text="Редагувати" onAction="#editDepartment"/>
+                            <Button minWidth="-Infinity" fx:id="deleteDepartmentButton" text="Видалити" onAction="#deleteDepartment"/>
+                        </HBox>
+                        <TableView fx:id="departmentTable" VBox.vgrow="ALWAYS">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+                            <placeholder><Label text="Підрозділів немає"/></placeholder>
+                            <columns>
+                                <TableColumn fx:id="departmentNameColumn" text="Назва" prefWidth="240"/>
+                                <TableColumn fx:id="locationColumn" text="Розташування" prefWidth="220"/>
+                                <TableColumn fx:id="phoneColumn" text="Телефон" prefWidth="160"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                    <VBox fx:id="departmentPanel" spacing="10" prefWidth="320" minWidth="320" styleClass="panel">
+                        <Label fx:id="departmentLabel" styleClass="title" wrapText="true"/>
+                        <GridPane hgap="10" vgap="8">
+                            <Label text="Працівників:"/>
+                            <Label fx:id="employeeCountLabel" styleClass="value" GridPane.columnIndex="1"/>
+                            <Label text="Середня зарплата:" GridPane.rowIndex="1"/>
+                            <Label fx:id="averageSalaryLabel" styleClass="value" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        </GridPane>
+                        <Separator/>
+                        <Label text="Премія працівникам, % від зарплати"/>
+                        <HBox spacing="8">
+                            <TextField fx:id="percentField" promptText="наприклад, 10" HBox.hgrow="ALWAYS"/>
+                            <Button minWidth="-Infinity" text="Нарахувати" onAction="#awardBonus"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

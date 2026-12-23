@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:id="form" spacing="12" prefWidth="460">
+    <padding><Insets topRightBottomLeft="24"/></padding>
+    <Label text="Облік персоналу" styleClass="title"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints><ColumnConstraints minWidth="130"/><ColumnConstraints hgrow="ALWAYS" prefWidth="280"/></columnConstraints>
+        <Label text="Сервер" GridPane.rowIndex="0"/>
+        <TextField fx:id="hostField" text="localhost" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Порт" GridPane.rowIndex="1"/>
+        <TextField fx:id="portField" text="5432" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="База даних" GridPane.rowIndex="2"/>
+        <TextField fx:id="databaseField" text="personnel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Логін" GridPane.rowIndex="3"/>
+        <TextField fx:id="loginField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label text="Пароль" GridPane.rowIndex="4"/>
+        <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+    <Label fx:id="messageLabel" styleClass="message" wrapText="true" minHeight="40"/>
+    <Button text="Увійти" defaultButton="true" onAction="#connect" maxWidth="Infinity"/>
+</VBox>

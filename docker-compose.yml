@@ -1,0 +1,19 @@
+# Local demo database. The scripts in db/ run once, when the volume is first created.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: personnel
+      POSTGRES_PASSWORD: local_admin_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - personnel-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d personnel"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  personnel-data:
