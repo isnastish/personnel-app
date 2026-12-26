@@ -5,11 +5,11 @@
 <VBox xmlns:fx="http://javafx.com/fxml" spacing="10" prefWidth="460">
     <GridPane fx:id="form" hgap="10" vgap="8">
         <columnConstraints><ColumnConstraints minWidth="130"/><ColumnConstraints hgrow="ALWAYS" prefWidth="280"/></columnConstraints>
-        <Label text="Назва *" GridPane.rowIndex="0"/>
+        <Label text="Name *" GridPane.rowIndex="0"/>
         <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-        <Label text="Розташування *" GridPane.rowIndex="1"/>
+        <Label text="Location *" GridPane.rowIndex="1"/>
         <TextField fx:id="locationField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-        <Label text="Телефон" GridPane.rowIndex="2"/>
+        <Label text="Phone" GridPane.rowIndex="2"/>
         <TextField fx:id="phoneField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
     </GridPane>
     <Label fx:id="messageLabel" styleClass="message" wrapText="true"/>

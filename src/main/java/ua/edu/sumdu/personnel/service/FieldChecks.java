@@ -15,7 +15,7 @@ final class FieldChecks {
 
     static void checkRequired(List<String> errors, String field, String value, int maxLength) {
         if (value == null || value.isBlank()) {
-            errors.add("Поле «" + field + "» обов'язкове.");
+            errors.add(field + " is required.");
         } else {
             checkLength(errors, field, value, maxLength);
         }
@@ -23,17 +23,17 @@ final class FieldChecks {
 
     static void checkLength(List<String> errors, String field, String value, int maxLength) {
         if (value != null && value.length() > maxLength) {
-            errors.add("Поле «" + field + "»: не більше " + maxLength + " символів.");
+            errors.add(field + ": at most " + maxLength + " characters.");
         }
     }
 
     static void checkMoney(List<String> errors, String field, BigDecimal value) {
         if (value == null) {
-            errors.add("Поле «" + field + "» обов'язкове.");
+            errors.add(field + " is required.");
         } else if (value.signum() < 0 || value.compareTo(MAX_MONEY) > 0) {
-            errors.add("Поле «" + field + "»: значення від 0 до " + MAX_MONEY.toPlainString() + ".");
+            errors.add(field + ": a value from 0 to " + MAX_MONEY.toPlainString() + ".");
         } else if (value.stripTrailingZeros().scale() > 2) {
-            errors.add("Поле «" + field + "»: не більше двох знаків після коми.");
+            errors.add(field + ": at most two decimal places.");
         }
     }
 }

@@ -14,7 +14,7 @@ public class JdbcDepartmentDao extends AbstractJdbcDao implements DepartmentDao 
     private static final String FIND_ALL = """
             SELECT id, name, location, phone
             FROM departments
-            ORDER BY name COLLATE "uk-x-icu"
+            ORDER BY name COLLATE "en-x-icu"
             """;
     private static final String INSERT = "INSERT INTO departments (name, location, phone) VALUES (?, ?, ?)";
     private static final String UPDATE = "UPDATE departments SET name = ?, location = ?, phone = ? WHERE id = ?";

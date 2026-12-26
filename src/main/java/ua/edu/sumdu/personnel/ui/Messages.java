@@ -15,7 +15,7 @@ import ua.edu.sumdu.personnel.exception.ValidationException;
  * Messages for the user.
  */
 final class Messages {
-    static final ButtonType CANCEL = new ButtonType("Скасувати", ButtonData.CANCEL_CLOSE);
+    static final ButtonType CANCEL = new ButtonType("Cancel", ButtonData.CANCEL_CLOSE);
     private static final Logger LOGGER = Logger.getLogger(Messages.class.getName());
     private static final int LONG_MESSAGE = 300;
 
@@ -23,12 +23,12 @@ final class Messages {
     }
 
     static void showInformation(Window owner, String text) {
-        show(owner, AlertType.INFORMATION, "Готово", text);
+        show(owner, AlertType.INFORMATION, "Done", text);
     }
 
     /** Shows a short explanation; technical details go to the log. */
     static void showError(Window owner, Throwable error) {
-        show(owner, AlertType.ERROR, "Помилка", describe(error));
+        show(owner, AlertType.ERROR, "Error", describe(error));
     }
 
     /** Text of an error for the user. Unexpected errors and causes are written to the log. */
@@ -38,13 +38,13 @@ final class Messages {
         }
         LOGGER.log(Level.WARNING, "Operation failed", error);
         return error instanceof StorageException ? error.getMessage()
-                : "Неочікувана помилка. Подробиці записано в журнал.";
+                : "Unexpected error. Details are in the log.";
     }
 
     static boolean confirm(Window owner, String question, String actionName) {
         ButtonType action = new ButtonType(actionName, ButtonData.OK_DONE);
         Alert alert = new Alert(AlertType.CONFIRMATION, question, action, CANCEL);
-        prepare(alert, owner, "Підтвердження");
+        prepare(alert, owner, "Confirmation");
         return alert.showAndWait().filter(action::equals).isPresent();
     }
 

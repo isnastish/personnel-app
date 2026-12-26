@@ -22,4 +22,7 @@ public interface Dao<T extends Entity> {
 
     /** Deletes an existing object. */
     void delete(T entity) throws StorageException;
+
+    /** Deletes an existing object by Id. */
+    void deleteById(Long id) throws StorageException;
 }

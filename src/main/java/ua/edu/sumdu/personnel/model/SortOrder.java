@@ -4,8 +4,8 @@ package ua.edu.sumdu.personnel.model;
  * Order in which employees are sorted by full name.
  */
 public enum SortOrder {
-    ASCENDING("ПІБ: А → Я"),
-    DESCENDING("ПІБ: Я → А");
+    ASCENDING("Name: A → Z"),
+    DESCENDING("Name: Z → A");
 
     private final String title;
 

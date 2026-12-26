@@ -43,6 +43,7 @@ class EmployeeDialog extends EntityDialog<Employee> {
     private void initialize() {
         hireDatePicker.setConverter(Formats.dateConverter());
         departmentBox.getItems().setAll(departments);
+        // System.out.println(hireDatePicker.getValue());
         if (original == null) {
             hireDatePicker.setValue(LocalDate.now());
             return;
@@ -64,7 +65,7 @@ class EmployeeDialog extends EntityDialog<Employee> {
         return new Employee(original == null ? null : original.getId(),
                 Formats.optionalText(numberField.getText()), fullName,
                 Formats.optionalText(positionField.getText()), readHireDate(),
-                Formats.parseNumber(salaryField.getText(), "Зарплата"),
+                Formats.parseNumber(salaryField.getText(), "Salary"),
                 original == null ? BigDecimal.ZERO : original.getBonus(), departmentBox.getValue());
     }
 
@@ -73,7 +74,7 @@ class EmployeeDialog extends EntityDialog<Employee> {
         String text = hireDatePicker.getEditor().getText();
         LocalDate date = hireDatePicker.getConverter().fromString(text);
         if (date == null && !text.isBlank()) {
-            throw new ValidationException("Поле «Дата прийняття»: введіть дату у форматі ДД.ММ.РРРР.");
+            throw new ValidationException("Hire date: enter a date as DD.MM.YYYY.");
         }
         return date;
     }

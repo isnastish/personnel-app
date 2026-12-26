@@ -36,10 +36,10 @@ public class LoginController {
     private void connect() {
         try {
             ConnectionSettings settings = readSettings();
-            String login = required(loginField, "Логін");
+            String login = required(loginField, "Login");
             String password = passwordField.getText();
             form.setDisable(true);
-            messageLabel.setText("З'єднання…");
+            messageLabel.setText("Connecting…");
             runner.run(() -> Database.connect(settings, login, password), onConnected, this::showFailure);
         } catch (ValidationException e) {
             messageLabel.setText(e.getMessage());
@@ -54,14 +54,14 @@ public class LoginController {
     }
 
     private ConnectionSettings readSettings() {
-        String host = required(hostField, "Сервер");
-        String port = required(portField, "Порт");
-        String database = required(databaseField, "База даних");
+        String host = required(hostField, "Server");
+        String port = required(portField, "Port");
+        String database = required(databaseField, "Database");
         if (!host.matches("[\\p{Alnum}.-]+") || !database.matches("[\\p{L}\\p{N}_-]+")) {
-            throw new ValidationException("Назва сервера або бази даних містить недопустимі символи.");
+            throw new ValidationException("The server or database name has characters that are not allowed.");
         }
         if (!port.matches("[0-9]{1,5}") || Integer.parseInt(port) < 1 || Integer.parseInt(port) > MAX_PORT) {
-            throw new ValidationException("Порт має бути числом від 1 до " + MAX_PORT + ".");
+            throw new ValidationException("Port must be a number from 1 to " + MAX_PORT + ".");
         }
         return new ConnectionSettings(host, Integer.parseInt(port), database);
     }
@@ -69,7 +69,7 @@ public class LoginController {
     private static String required(TextField field, String name) {
         String text = Formats.optionalText(field.getText());
         if (text == null) {
-            throw new ValidationException("Поле «" + name + "» обов'язкове.");
+            throw new ValidationException(name + " is required.");
         }
         return text;
     }

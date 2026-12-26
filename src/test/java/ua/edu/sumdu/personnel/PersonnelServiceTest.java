@@ -48,14 +48,14 @@ class PersonnelServiceTest {
         database = Database.connect(SETTINGS, LOGIN, PASSWORD);
         service = new PersonnelService(database, new JsonPersonnelFile());
         deleteEverything();
-        service.saveDepartment(new Department(null, "ІТ", "А-301", null));
-        service.saveDepartment(new Department(null, "Бухгалтерія", "А-105", "+380542000102"));
+        service.saveDepartment(new Department(null, "IT", "A-301", null));
+        service.saveDepartment(new Department(null, "Accounting", "A-105", "+380542000102"));
         accounting = service.findDepartments().get(0);
         it = service.findDepartments().get(1);
-        add("1", "Коваленко", "50000.00", it);
-        add("2", "Ґалаґан", "40000.01", it);
-        add("3", "Гончар", "30000.00", accounting);
-        add("4", "Їжакевич", "20000.00", it);
+        add("1", "Kovalenko", "50000.00", it);
+        add("2", "Galagan", "40000.01", it);
+        add("3", "Honchar", "30000.00", accounting);
+        add("4", "Yizhakevych", "20000.00", it);
     }
 
     @AfterEach
@@ -74,7 +74,7 @@ class PersonnelServiceTest {
     }
 
     private void add(String number, String lastName, String salary, Department department) throws StorageException {
-        service.saveEmployee(new Employee(null, number, new FullName(lastName, "Олег", null), "Розробник",
+        service.saveEmployee(new Employee(null, number, new FullName(lastName, "Oleh", null), "Developer",
                 LocalDate.of(2020, 1, 15), new BigDecimal(salary), BigDecimal.ZERO, department));
     }
 
@@ -84,28 +84,31 @@ class PersonnelServiceTest {
     }
 
     @Test
-    void sortsByUkrainianAlphabet() throws StorageException {
-        assertEquals(List.of("Гончар", "Ґалаґан", "Їжакевич", "Коваленко"), lastNames("", null, SortOrder.ASCENDING));
-        assertEquals(List.of("Коваленко", "Їжакевич", "Ґалаґан", "Гончар"), lastNames("", null, SortOrder.DESCENDING));
+    void sortsAlphabeticallyIgnoringCase() throws StorageException {
+        add("5", "de Boer", "10000.00", it);
+        assertEquals(List.of("de Boer", "Galagan", "Honchar", "Kovalenko", "Yizhakevych"),
+                lastNames("", null, SortOrder.ASCENDING));
+        assertEquals(List.of("Yizhakevych", "Kovalenko", "Honchar", "Galagan", "de Boer"),
+                lastNames("", null, SortOrder.DESCENDING));
     }
 
     @Test
     void searchesByPartOfLastNameIgnoringCase() throws StorageException {
-        assertEquals(List.of("Коваленко"), lastNames("ВАЛ", null, SortOrder.ASCENDING));
-        assertEquals(List.of("Гончар"), lastNames("г", accounting, SortOrder.ASCENDING));
+        assertEquals(List.of("Kovalenko"), lastNames("VAL", null, SortOrder.ASCENDING));
+        assertEquals(List.of("Honchar"), lastNames("h", accounting, SortOrder.ASCENDING));
         assertEquals(List.of(), lastNames("%", null, SortOrder.ASCENDING));
         assertEquals(List.of(), lastNames("' OR '1'='1", null, SortOrder.ASCENDING));
     }
 
     @Test
     void updatesAndDeletesEmployee() throws StorageException {
-        Employee old = service.findEmployees(new EmployeeFilter("Гончар", null, SortOrder.ASCENDING)).get(0);
-        Employee changed = new Employee(old.getId(), "33", new FullName("Гончаренко", "Віктор", "Андрійович"),
-                "Економіст", LocalDate.of(2021, 2, 3), new BigDecimal("31000.50"), new BigDecimal("100.00"), it);
+        Employee old = service.findEmployees(new EmployeeFilter("Honchar", null, SortOrder.ASCENDING)).get(0);
+        Employee changed = new Employee(old.getId(), "33", new FullName("Honcharenko", "Viktor", "Andriiovych"),
+                "Economist", LocalDate.of(2021, 2, 3), new BigDecimal("31000.50"), new BigDecimal("100.00"), it);
         service.saveEmployee(changed);
-        Employee stored = service.findEmployees(new EmployeeFilter("Гончаренко", it, SortOrder.ASCENDING)).get(0);
+        Employee stored = service.findEmployees(new EmployeeFilter("Honcharenko", it, SortOrder.ASCENDING)).get(0);
         assertEquals(old, stored);
-        assertEquals("Гончаренко Віктор Андрійович", stored.getFullName().toString());
+        assertEquals("Honcharenko Viktor Andriiovych", stored.getFullName().toString());
         assertEquals(LocalDate.of(2021, 2, 3), stored.getHireDate());
         assertEquals(new BigDecimal("31000.50"), stored.getSalary());
         service.deleteEmployee(stored);
@@ -117,8 +120,8 @@ class PersonnelServiceTest {
         assertEquals(3, service.awardBonus(it, new BigDecimal("12.5")));
         List<String> bonuses = service.findEmployees(EmployeeFilter.ALL).stream()
                 .map(employee -> employee.getBonus().toString()).toList();
-        // Гончар (another department), Ґалаґан, Їжакевич, Коваленко
-        assertEquals(List.of("0.00", "5000.00", "2500.00", "6250.00"), bonuses);
+        // Galagan, Honchar (another department), Kovalenko, Yizhakevych
+        assertEquals(List.of("5000.00", "0.00", "6250.00", "2500.00"), bonuses);
         assertThrows(ValidationException.class, () -> service.awardBonus(it, new BigDecimal("-1")));
         assertThrows(ValidationException.class, () -> service.awardBonus(it, new BigDecimal("100.01")));
     }
@@ -126,21 +129,23 @@ class PersonnelServiceTest {
     @Test
     void calculatesAverageSalary() throws StorageException {
         assertEquals(new DepartmentStatistics(3, new BigDecimal("36666.67")), service.calculateStatistics(it));
-        service.saveDepartment(new Department(null, "Архів", "Б-1", null));
-        DepartmentStatistics empty = service.calculateStatistics(service.findDepartments().get(0));
+        service.saveDepartment(new Department(null, "Archive", "B-1", null));
+        // Accounting, Archive, IT
+        DepartmentStatistics empty = service.calculateStatistics(service.findDepartments().get(1));
         assertEquals(0, empty.employeeCount());
         assertNull(empty.averageSalary());
     }
 
     @Test
     void explainsDatabaseErrors() {
-        assertMessage("табельним номером", () -> add("1", "Коваль", "100", it));
-        assertMessage("назвою", () -> service.saveDepartment(new Department(null, "ІТ", "А-1", null)));
-        assertMessage("є працівники", () -> service.deleteDepartment(it));
-        assertMessage("логін або пароль", () -> Database.connect(SETTINGS, LOGIN, "wrong"));
-        assertMessage("назвою не знайдено",
+        assertMessage("personnel number", () -> add("1", "Koval", "100", it));
+        assertMessage("department with this name",
+                () -> service.saveDepartment(new Department(null, "IT", "A-1", null)));
+        assertMessage("has employees", () -> service.deleteDepartment(it));
+        assertMessage("login or password", () -> Database.connect(SETTINGS, LOGIN, "wrong"));
+        assertMessage("no database with this name",
                 () -> Database.connect(new ConnectionSettings("localhost", 5432, "nothing"), LOGIN, PASSWORD));
-        assertMessage("Немає з'єднання",
+        assertMessage("Cannot connect",
                 () -> Database.connect(new ConnectionSettings("localhost", 1, "personnel_test"), LOGIN, PASSWORD));
     }
 
@@ -174,14 +179,14 @@ class PersonnelServiceTest {
     @Test
     void failedImportChangesNothing() throws IOException, StorageException {
         List<String> before = describeAll();
-        String department = "{\"departments\":[{\"name\":\"ІТ\",\"location\":\"НОВЕ\",\"phone\":null}],\"employees\":[";
-        String employee = "{\"personnelNumber\":\"1\",\"lastName\":\"Новий\",\"firstName\":\"Олег\",\"position\":\"П\","
+        String department = "{\"departments\":[{\"name\":\"IT\",\"location\":\"NEW\",\"phone\":null}],\"employees\":[";
+        String employee = "{\"personnelNumber\":\"1\",\"lastName\":\"New\",\"firstName\":\"Oleh\",\"position\":\"P\","
                 + "\"hireDate\":\"2020-01-01\",\"salary\":5,\"bonus\":0,\"department\":\"%s\"}";
         Path file = folder.resolve("bad.json");
         for (String content : List.of("", "null", "[]", "{", "{}", "{\"departments\":[null],\"employees\":[]}",
-                department + employee.formatted("Невідомий") + "]}",
-                department + employee.formatted("ІТ") + "," + employee.formatted("ІТ") + "]}",
-                department + employee.formatted("ІТ").replace("\"salary\":5", "\"salary\":-5") + "]}")) {
+                department + employee.formatted("Unknown") + "]}",
+                department + employee.formatted("IT") + "," + employee.formatted("IT") + "]}",
+                department + employee.formatted("IT").replace("\"salary\":5", "\"salary\":-5") + "]}")) {
             Files.writeString(file, content);
             Exception e = assertThrows(Exception.class, () -> service.importFrom(file), content);
             assertTrue(e instanceof StorageException || e instanceof ValidationException, content + " -> " + e);
@@ -193,12 +198,12 @@ class PersonnelServiceTest {
     @Test
     void transactionIsCancelledOnError() throws StorageException {
         assertThrows(StorageException.class, () -> database.inTransaction(() -> {
-            add("77", "Тимчасовий", "100", it);
-            add("1", "Дублікат", "100", it);
+            add("77", "Temporary", "100", it);
+            add("1", "Duplicate", "100", it);
             return null;
         }));
-        assertEquals(List.of(), lastNames("Тимчасовий", null, SortOrder.ASCENDING));
-        add("78", "Наступний", "100", it);
-        assertEquals(List.of("Наступний"), lastNames("Наступний", null, SortOrder.ASCENDING));
+        assertEquals(List.of(), lastNames("Temporary", null, SortOrder.ASCENDING));
+        add("78", "Next", "100", it);
+        assertEquals(List.of("Next"), lastNames("Next", null, SortOrder.ASCENDING));
     }
 }

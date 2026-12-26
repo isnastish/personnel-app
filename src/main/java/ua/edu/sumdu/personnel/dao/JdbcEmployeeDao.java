@@ -103,8 +103,8 @@ public class JdbcEmployeeDao extends AbstractJdbcDao implements EmployeeDao {
     private static String orderBy(SortOrder order) {
         String direction = order == SortOrder.DESCENDING ? "DESC" : "ASC";
         return """
-                ORDER BY e.last_name COLLATE "uk-x-icu" %1$s, e.first_name COLLATE "uk-x-icu" %1$s,
-                         e.middle_name COLLATE "uk-x-icu" %1$s, e.id
+                ORDER BY e.last_name COLLATE "en-x-icu" %1$s, e.first_name COLLATE "en-x-icu" %1$s,
+                         e.middle_name COLLATE "en-x-icu" %1$s, e.id
                 """.formatted(direction);
     }
 

@@ -51,7 +51,7 @@ public class PersonnelApplication extends Application {
     private void showLogin() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
         loader.setController(new LoginController(runner, this::showMain));
-        show(loader.load(), "Вхід до бази даних");
+        this.show(loader.load(), "Database login");
         stage.setResizable(false);
     }
 
@@ -63,7 +63,7 @@ public class PersonnelApplication extends Application {
         try {
             stage.hide();
             stage.setResizable(true);
-            show(loader.load(), "Облік персоналу");
+            show(loader.load(), "Personnel records");
             stage.setMinWidth(1000);
             stage.setMinHeight(500);
         } catch (IOException e) {

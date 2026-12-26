@@ -14,11 +14,11 @@ public class DepartmentValidator implements Validator<Department> {
     @Override
     public List<String> findErrors(Department department) {
         List<String> errors = new ArrayList<>();
-        FieldChecks.checkRequired(errors, "Назва", department.getName(), 100);
-        FieldChecks.checkRequired(errors, "Розташування", department.getLocation(), 100);
+        FieldChecks.checkRequired(errors, "Name", department.getName(), 100);
+        FieldChecks.checkRequired(errors, "Location", department.getLocation(), 100);
         String phone = department.getPhone();
         if (phone != null && (phone.length() > 20 || !PHONE.matcher(phone).matches())) {
-            errors.add("Поле «Телефон»: від 5 до 20 цифр, пробілів, дужок або дефісів, на початку може бути «+».");
+            errors.add("Phone: 5 to 20 digits, spaces, brackets or hyphens; it may start with +.");
         }
         return errors;
     }

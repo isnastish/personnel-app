@@ -21,11 +21,11 @@ final class Formats {
     private Formats() {
     }
 
-    /** For example, 41 500,00. */
+    /** For example, 41,500.00. */
     static String money(BigDecimal value) {
         DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.ROOT);
-        symbols.setGroupingSeparator('\u00a0');
-        symbols.setDecimalSeparator(',');
+        symbols.setGroupingSeparator(',');
+        symbols.setDecimalSeparator('.');
         return new DecimalFormat("#,##0.00", symbols).format(value);
     }
 
@@ -33,13 +33,13 @@ final class Formats {
         return DATE.format(value);
     }
 
-    /** Accepts both a comma and a point, and spaces between groups of digits. */
+    /** Accepts a decimal point, and commas or spaces between groups of three digits. */
     static BigDecimal parseNumber(String text, String field) {
-        String number = text.replaceAll("[\\s\u00a0]", "").replace(',', '.');
-        if (!number.matches("-?[0-9]{1,15}(\\.[0-9]{1,10})?")) {
-            throw new ValidationException("Поле «" + field + "»: введіть число, наприклад 25000,50.");
+        String number = text.strip();
+        if (!number.matches("-?([0-9]{1,15}|[0-9]{1,3}([, ][0-9]{3}){1,4})(\\.[0-9]{1,10})?")) {
+            throw new ValidationException(field + ": enter a number, for example 25000.50.");
         }
-        return new BigDecimal(number);
+        return new BigDecimal(number.replaceAll("[, ]", ""));
     }
 
     /** Trims the text; an empty text becomes {@code null}. */

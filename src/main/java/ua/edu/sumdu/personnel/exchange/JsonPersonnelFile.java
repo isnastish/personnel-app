@@ -43,7 +43,7 @@ public class JsonPersonnelFile implements PersonnelFile {
         try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
             mapper.writeValue(writer, document);
         } catch (IOException e) {
-            throw new StorageException("Не вдалося записати файл " + path.getFileName() + ".", e);
+            throw new StorageException("Cannot write the file " + path.getFileName() + ".", e);
         }
     }
 
@@ -52,17 +52,17 @@ public class JsonPersonnelFile implements PersonnelFile {
         try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             return toData(mapper.readValue(reader, Document.class));
         } catch (JsonProcessingException e) {
-            String line = e.getLocation() == null ? "" : " Рядок " + e.getLocation().getLineNr() + ".";
-            throw new StorageException("Файл не є правильним файлом JSON з даними про персонал." + line, e);
+            String line = e.getLocation() == null ? "" : " Line " + e.getLocation().getLineNr() + ".";
+            throw new StorageException("The file is not a valid JSON file with personnel data." + line, e);
         } catch (IOException e) {
-            throw new StorageException("Не вдалося прочитати файл " + path.getFileName() + ".", e);
+            throw new StorageException("Cannot read the file " + path.getFileName() + ".", e);
         }
     }
 
     private static PersonnelData toData(Document document) {
         if (document == null || document.departments() == null || document.employees() == null
                 || document.departments().contains(null) || document.employees().contains(null)) {
-            throw new ValidationException("У файлі мають бути списки departments і employees без порожніх елементів.");
+            throw new ValidationException("The file must have lists departments and employees without empty items.");
         }
         Map<String, Department> departments = new HashMap<>();
         List<Department> departmentList = new ArrayList<>();

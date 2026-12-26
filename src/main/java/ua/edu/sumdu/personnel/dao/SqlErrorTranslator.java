@@ -23,27 +23,27 @@ final class SqlErrorTranslator {
         String state = e.getSQLState() == null ? "" : e.getSQLState();
         // Error codes: https://www.postgresql.org/docs/current/errcodes-appendix.html
         return switch (state) {
-            case "28P01", "28000" -> "Неправильний логін або пароль.";
-            case "3D000" -> "Базу даних з такою назвою не знайдено.";
-            case "42501" -> "У вас немає прав на цю операцію.";
-            case "42P01" -> "У базі даних немає потрібних таблиць.";
+            case "28P01", "28000" -> "Wrong login or password.";
+            case "3D000" -> "There is no database with this name.";
+            case "42501" -> "You do not have permission for this operation.";
+            case "42P01" -> "The database does not have the required tables.";
             case "23505" -> describeDuplicate(e);
-            case "23503", "23001" -> "Операцію не виконано: у підрозділі є працівники або підрозділ уже видалено.";
-            case "23514", "22003" -> "Значення виходить за допустимі межі.";
+            case "23503", "23001" -> "The operation failed: the department has employees or has already been deleted.";
+            case "23514", "22003" -> "The value is out of the allowed range.";
             default -> state.startsWith("08")
-                    ? "Немає з'єднання із сервером бази даних. Перевірте адресу і чи запущено сервер."
-                    : "Помилка бази даних. Подробиці записано в журнал.";
+                    ? "Cannot connect to the database server. Check the address and that the server is running."
+                    : "Database error. Details are in the log.";
         };
     }
 
     private static String describeDuplicate(SQLException e) {
         String message = String.valueOf(e.getMessage());
         if (message.contains("employees_personnel_number_key")) {
-            return "Працівник з таким табельним номером уже існує.";
+            return "An employee with this personnel number already exists.";
         }
         if (message.contains("departments_name_key")) {
-            return "Підрозділ з такою назвою вже існує.";
+            return "A department with this name already exists.";
         }
-        return "Такий запис уже існує.";
+        return "This record already exists.";
     }
 }

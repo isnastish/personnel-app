@@ -22,7 +22,7 @@ import ua.edu.sumdu.personnel.model.Entity;
  * @param <T> type of the object
  */
 abstract class EntityDialog<T extends Entity> {
-    private static final ButtonType SAVE = new ButtonType("Зберегти", ButtonData.OK_DONE);
+    private static final ButtonType SAVE = new ButtonType("Save", ButtonData.OK_DONE);
 
     private final BackgroundRunner runner;
     private final Saver<T> saver;

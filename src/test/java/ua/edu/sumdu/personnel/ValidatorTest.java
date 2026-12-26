@@ -20,18 +20,18 @@ class ValidatorTest {
     private final DepartmentValidator departments = new DepartmentValidator();
 
     private static Employee employee(String number, String lastName, LocalDate hired, String salary) {
-        return new Employee(null, number, new FullName(lastName, "Олег", null), "Розробник", hired,
-                new BigDecimal(salary), BigDecimal.ZERO, new Department(1, "ІТ", "А-1", null));
+        return new Employee(null, number, new FullName(lastName, "Oleh", null), "Developer", hired,
+                new BigDecimal(salary), BigDecimal.ZERO, new Department(1, "IT", "A-1", null));
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"Їжакевич", "Нечуй-Левицький", "Лук'яненко", "Лук’яненко", "Smith"})
+    @ValueSource(strings = {"Smith", "Smith-Jones", "O'Brien", "O’Brien", "de Boer", "Müller"})
     void acceptsRealLastNames(String lastName) {
         assertTrue(employees.findErrors(employee("1", lastName, LocalDate.now(), "1.50")).isEmpty());
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", " ", "Іван0в", "-Іванов", "<b>"})
+    @ValueSource(strings = {"", " ", "Sm1th", "-Smith", "<b>"})
     void rejectsWrongLastNames(String lastName) {
         assertEquals(1, employees.findErrors(employee("1", lastName, LocalDate.now(), "100")).size());
     }
@@ -39,7 +39,7 @@ class ValidatorTest {
     @ParameterizedTest
     @ValueSource(strings = {"0", "-1", "100000000", "10.555"})
     void rejectsWrongSalary(String salary) {
-        assertEquals(1, employees.findErrors(employee("1", "Коваль", LocalDate.now(), salary)).size());
+        assertEquals(1, employees.findErrors(employee("1", "Koval", LocalDate.now(), salary)).size());
     }
 
     @Test
@@ -50,8 +50,8 @@ class ValidatorTest {
 
     @Test
     void checksDepartmentPhone() {
-        assertTrue(departments.findErrors(new Department(null, "ІТ", "А-1", "+380 (54) 200-01-01")).isEmpty());
-        assertTrue(departments.findErrors(new Department(null, "ІТ", "А-1", null)).isEmpty());
-        assertFalse(departments.findErrors(new Department(null, "ІТ", "А-1", "телефон")).isEmpty());
+        assertTrue(departments.findErrors(new Department(null, "IT", "A-1", "+380 (54) 200-01-01")).isEmpty());
+        assertTrue(departments.findErrors(new Department(null, "IT", "A-1", null)).isEmpty());
+        assertFalse(departments.findErrors(new Department(null, "IT", "A-1", "phone")).isEmpty());
     }
 }

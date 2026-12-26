@@ -91,7 +91,7 @@ public class PersonnelService {
      */
     public int awardBonus(Department department, BigDecimal percent) throws StorageException {
         if (percent.signum() < 0 || percent.compareTo(MAX_BONUS_PERCENT) > 0) {
-            throw new ValidationException("Відсоток премії має бути від 0 до 100.");
+            throw new ValidationException("The bonus percentage must be from 0 to 100.");
         }
         return employeeDao.setBonus(department, percent);
     }
@@ -136,18 +136,18 @@ public class PersonnelService {
         List<String> errors = new ArrayList<>();
         Set<String> names = new HashSet<>();
         for (Department department : data.departments()) {
-            String label = "Підрозділ «" + department.getName() + "»: ";
+            String label = "Department \"" + department.getName() + "\": ";
             departmentValidator.findErrors(department).forEach(error -> errors.add(label + error));
             if (!names.add(department.getName())) {
-                errors.add(label + "повторюється у файлі.");
+                errors.add(label + "appears in the file more than once.");
             }
         }
         Set<String> numbers = new HashSet<>();
         for (Employee employee : data.employees()) {
-            String label = "Працівник " + employee.getPersonnelNumber() + ": ";
+            String label = "Employee " + employee.getPersonnelNumber() + ": ";
             employeeValidator.findErrors(employee).forEach(error -> errors.add(label + error));
             if (!numbers.add(employee.getPersonnelNumber())) {
-                errors.add(label + "табельний номер повторюється у файлі.");
+                errors.add(label + "the personnel number appears in the file more than once.");
             }
         }
         if (!errors.isEmpty()) {

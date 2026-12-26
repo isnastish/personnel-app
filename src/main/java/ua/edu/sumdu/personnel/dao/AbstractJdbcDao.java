@@ -43,7 +43,7 @@ abstract class AbstractJdbcDao {
     /** Same as {@link #execute}, but reports an error if the row no longer exists. */
     protected void executeForExisting(String sql, Object... parameters) throws StorageException {
         if (execute(sql, parameters) == 0) {
-            throw new StorageException("Запис не знайдено: можливо, його вже видалили.");
+            throw new StorageException("Record not found. It may have already been deleted.");
         }
     }
 

@@ -20,25 +20,25 @@ public class EmployeeValidator implements Validator<Employee> {
         List<String> errors = new ArrayList<>();
         String number = employee.getPersonnelNumber();
         if (number == null || !PERSONNEL_NUMBER.matcher(number).matches()) {
-            errors.add("Поле «Табельний номер»: від 1 до 10 цифр.");
+            errors.add("Personnel number: 1 to 10 digits.");
         }
         FullName name = employee.getFullName();
-        checkName(errors, "Прізвище", name.lastName(), true);
-        checkName(errors, "Ім'я", name.firstName(), true);
-        checkName(errors, "По батькові", name.middleName(), false);
-        FieldChecks.checkRequired(errors, "Посада", employee.getPosition(), 100);
+        checkName(errors, "Last name", name.lastName(), true);
+        checkName(errors, "First name", name.firstName(), true);
+        checkName(errors, "Middle name", name.middleName(), false);
+        FieldChecks.checkRequired(errors, "Position", employee.getPosition(), 100);
         if (employee.getHireDate() == null) {
-            errors.add("Поле «Дата прийняття» обов'язкове.");
+            errors.add("Hire date is required.");
         } else if (employee.getHireDate().isAfter(LocalDate.now())) {
-            errors.add("Дата прийняття не може бути в майбутньому.");
+            errors.add("Hire date cannot be in the future.");
         }
-        FieldChecks.checkMoney(errors, "Зарплата", employee.getSalary());
+        FieldChecks.checkMoney(errors, "Salary", employee.getSalary());
         if (employee.getSalary() != null && employee.getSalary().signum() == 0) {
-            errors.add("Зарплата має бути більшою за нуль.");
+            errors.add("Salary must be greater than zero.");
         }
-        FieldChecks.checkMoney(errors, "Премія", employee.getBonus());
+        FieldChecks.checkMoney(errors, "Bonus", employee.getBonus());
         if (employee.getDepartment() == null) {
-            errors.add("Підрозділ не вказано або його не знайдено.");
+            errors.add("The department is missing or was not found.");
         }
         return errors;
     }
@@ -46,13 +46,13 @@ public class EmployeeValidator implements Validator<Employee> {
     private static void checkName(List<String> errors, String field, String value, boolean required) {
         if (value == null || value.isBlank()) {
             if (required) {
-                errors.add("Поле «" + field + "» обов'язкове.");
+                errors.add(field + " is required.");
             }
             return;
         }
         FieldChecks.checkLength(errors, field, value, 50);
         if (!NAME.matcher(value).matches()) {
-            errors.add("Поле «" + field + "»: лише літери, дефіс, апостроф і пробіл між словами.");
+            errors.add(field + ": only letters, with a hyphen, an apostrophe or a space between them.");
         }
     }
 }

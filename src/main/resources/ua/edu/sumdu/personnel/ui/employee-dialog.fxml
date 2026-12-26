@@ -5,21 +5,21 @@
 <VBox xmlns:fx="http://javafx.com/fxml" spacing="10" prefWidth="480">
     <GridPane fx:id="form" hgap="10" vgap="8">
         <columnConstraints><ColumnConstraints minWidth="130"/><ColumnConstraints hgrow="ALWAYS" prefWidth="280"/></columnConstraints>
-        <Label text="Табельний номер *" GridPane.rowIndex="0"/>
+        <Label text="Personnel number *" GridPane.rowIndex="0"/>
         <TextField fx:id="numberField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-        <Label text="Прізвище *" GridPane.rowIndex="1"/>
+        <Label text="Last name *" GridPane.rowIndex="1"/>
         <TextField fx:id="lastNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-        <Label text="Ім'я *" GridPane.rowIndex="2"/>
+        <Label text="First name *" GridPane.rowIndex="2"/>
         <TextField fx:id="firstNameField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-        <Label text="По батькові" GridPane.rowIndex="3"/>
+        <Label text="Middle name" GridPane.rowIndex="3"/>
         <TextField fx:id="middleNameField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-        <Label text="Підрозділ *" GridPane.rowIndex="4"/>
+        <Label text="Department *" GridPane.rowIndex="4"/>
         <ComboBox fx:id="departmentBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-        <Label text="Посада *" GridPane.rowIndex="5"/>
+        <Label text="Position *" GridPane.rowIndex="5"/>
         <TextField fx:id="positionField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-        <Label text="Дата прийняття *" GridPane.rowIndex="6"/>
+        <Label text="Hire date *" GridPane.rowIndex="6"/>
         <DatePicker fx:id="hireDatePicker" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-        <Label text="Зарплата, грн *" GridPane.rowIndex="7"/>
+        <Label text="Salary, UAH *" GridPane.rowIndex="7"/>
         <TextField fx:id="salaryField" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
     </GridPane>
     <Label fx:id="messageLabel" styleClass="message" wrapText="true"/>

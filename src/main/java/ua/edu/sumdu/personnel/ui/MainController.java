@@ -36,7 +36,7 @@ import ua.edu.sumdu.personnel.service.PersonnelService;
  */
 public class MainController {
     /** Item of the department list that means "no filter". It is never saved. */
-    private static final Department ALL_DEPARTMENTS = new Department(null, "Усі підрозділи", "", null);
+    private static final Department ALL_DEPARTMENTS = new Department(null, "All departments", "", null);
     private static final String JSON_FILE = "personnel.json";
 
     private final PersonnelService service;
@@ -174,14 +174,14 @@ public class MainController {
                 department == ALL_DEPARTMENTS ? null : department, sortBox.getValue());
         run(() -> service.findEmployees(filter), employees -> {
             showItems(employeeTable, employees);
-            statusLabel.setText("Показано працівників: " + employees.size());
+            statusLabel.setText("Employees shown: " + employees.size());
         });
     }
 
     private void loadStatistics() {
         Department department = departmentTable.getSelectionModel().getSelectedItem();
         if (department == null) {
-            departmentLabel.setText("Виберіть підрозділ у таблиці");
+            departmentLabel.setText("Select a department in the table");
             employeeCountLabel.setText("—");
             averageSalaryLabel.setText("—");
             return;
@@ -193,7 +193,7 @@ public class MainController {
     private void showStatistics(DepartmentStatistics statistics) {
         employeeCountLabel.setText(String.valueOf(statistics.employeeCount()));
         averageSalaryLabel.setText(statistics.averageSalary() == null
-                ? "немає працівників" : Formats.money(statistics.averageSalary()) + " грн");
+                ? "no employees" : Formats.money(statistics.averageSalary()) + " UAH");
     }
 
     // Employees
@@ -206,18 +206,18 @@ public class MainController {
 
     @FXML
     private void addEmployee() {
-        openEmployeeDialog(null, "Новий працівник");
+        openEmployeeDialog(null, "New employee");
     }
 
     @FXML
     private void editEmployee() {
-        openEmployeeDialog(employeeTable.getSelectionModel().getSelectedItem(), "Редагування працівника");
+        openEmployeeDialog(employeeTable.getSelectionModel().getSelectedItem(), "Edit employee");
     }
 
     private void openEmployeeDialog(Employee employee, String title) {
         List<Department> departments = List.copyOf(departmentTable.getItems());
         if (departments.isEmpty()) {
-            Messages.showError(window(), new ValidationException("Спочатку додайте хоча б один підрозділ."));
+            Messages.showError(window(), new ValidationException("Add at least one department first."));
             return;
         }
         EmployeeDialog dialog = new EmployeeDialog(employee, departments, runner, service::saveEmployee);
@@ -229,8 +229,8 @@ public class MainController {
     @FXML
     private void deleteEmployee() {
         Employee employee = employeeTable.getSelectionModel().getSelectedItem();
-        if (Messages.confirm(window(), "Видалити працівника " + employee + "? Скасувати це буде неможливо.",
-                "Видалити")) {
+        if (Messages.confirm(window(), "Delete employee " + employee + "? This cannot be undone.",
+                "Delete")) {
             change(() -> service.deleteEmployee(employee));
         }
     }
@@ -239,12 +239,12 @@ public class MainController {
 
     @FXML
     private void addDepartment() {
-        openDepartmentDialog(null, "Новий підрозділ");
+        openDepartmentDialog(null, "New department");
     }
 
     @FXML
     private void editDepartment() {
-        openDepartmentDialog(departmentTable.getSelectionModel().getSelectedItem(), "Редагування підрозділу");
+        openDepartmentDialog(departmentTable.getSelectionModel().getSelectedItem(), "Edit department");
     }
 
     private void openDepartmentDialog(Department department, String title) {
@@ -257,8 +257,8 @@ public class MainController {
     @FXML
     private void deleteDepartment() {
         Department department = departmentTable.getSelectionModel().getSelectedItem();
-        if (Messages.confirm(window(), "Видалити підрозділ «" + department + "»? Скасувати це буде неможливо.",
-                "Видалити")) {
+        if (Messages.confirm(window(), "Delete department \"" + department + "\"? This cannot be undone.",
+                "Delete")) {
             change(() -> service.deleteDepartment(department));
         }
     }
@@ -267,14 +267,14 @@ public class MainController {
     private void awardBonus() {
         Department department = departmentTable.getSelectionModel().getSelectedItem();
         try {
-            BigDecimal percent = Formats.parseNumber(percentField.getText(), "Премія, %");
-            String question = "Нарахувати працівникам підрозділу «" + department + "» премію "
-                    + percentField.getText().strip() + " % від зарплати? Попередню премію буде замінено.";
-            if (Messages.confirm(window(), question, "Нарахувати")) {
+            BigDecimal percent = Formats.parseNumber(percentField.getText(), "Bonus, %");
+            String question = "Award the employees of \"" + department + "\" a bonus of "
+                    + percentField.getText().strip() + "% of salary? It will replace the previous bonus.";
+            if (Messages.confirm(window(), question, "Award")) {
                 run(() -> service.awardBonus(department, percent), count -> {
                     percentField.clear();
                     refresh();
-                    Messages.showInformation(window(), "Премію нараховано. Кількість працівників: " + count + ".");
+                    Messages.showInformation(window(), "Bonus awarded. Number of employees: " + count + ".");
                 });
             }
         } catch (ValidationException e) {
@@ -286,7 +286,7 @@ public class MainController {
 
     @FXML
     private void exportData() {
-        FileChooser chooser = createFileChooser("Експорт даних");
+        FileChooser chooser = createFileChooser("Export data");
         chooser.setInitialFileName(JSON_FILE);
         File file = chooser.showSaveDialog(window());
         if (file != null) {
@@ -296,32 +296,32 @@ public class MainController {
 
     @FXML
     private void importData() {
-        File file = createFileChooser("Імпорт даних").showOpenDialog(window());
-        if (file != null && Messages.confirm(window(), "Імпортувати дані з файла " + file.getName()
-                + "? Записи з такими самими назвами підрозділів і табельними номерами буде оновлено.", "Імпортувати")) {
+        File file = createFileChooser("Import data").showOpenDialog(window());
+        if (file != null && Messages.confirm(window(), "Import data from the file " + file.getName()
+                + "? Records with the same department names and personnel numbers will be updated.", "Import")) {
             importFrom(file.toPath());
         }
     }
 
     void exportTo(Path path) {
-        run(() -> service.exportTo(path), data -> Messages.showInformation(window(), "Експортовано. " + describe(data)));
+        run(() -> service.exportTo(path), data -> Messages.showInformation(window(), "Exported. " + describe(data)));
     }
 
     void importFrom(Path path) {
         run(() -> service.importFrom(path), data -> {
             refresh();
-            Messages.showInformation(window(), "Імпортовано. " + describe(data));
+            Messages.showInformation(window(), "Imported. " + describe(data));
         });
     }
 
     private static String describe(PersonnelData data) {
-        return "Підрозділів: " + data.departments().size() + ", працівників: " + data.employees().size() + ".";
+        return "Departments: " + data.departments().size() + ", employees: " + data.employees().size() + ".";
     }
 
     private static FileChooser createFileChooser(String title) {
         FileChooser chooser = new FileChooser();
         chooser.setTitle(title);
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Файли JSON", "*.json"));
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON files", "*.json"));
         return chooser;
     }
 
